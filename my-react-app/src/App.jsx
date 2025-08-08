@@ -8,7 +8,7 @@ function App() {
 
   // Fetch initial messages
   useEffect(() => {
-    fetch("http://localhost:8000/api/messages/")
+    fetch("http://127.0.0.1:8000/api/messages/")
       .then((res) => res.json())
       .then(setMessages)
       .catch(console.error);
@@ -16,7 +16,7 @@ function App() {
 
   // Setup SSE connection
   useEffect(() => {
-    const eventSource = new EventSource("http://localhost:8000/api/ws/chat/");
+    const eventSource = new EventSource("http://127.0.0.1:8000/api/ws/chat/");
     eventSourceRef.current = eventSource;
 
     eventSource.addEventListener("message", (e) => {
